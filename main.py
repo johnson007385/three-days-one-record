@@ -15,6 +15,13 @@ def choose_target() -> Path:
     return output_dir / "entry.txt"
 
 
+def check_record() -> None:
+    """Fail loudly if the record ever leaves the gate's 1..1000 chars,
+    rather than writing an entry the scorer would mark invalid."""
+    if not 1 <= len(RECORD) <= 1000:
+        raise ValueError(f"record is {len(RECORD)} chars, gate allows 1..1000")
+
+
 def write_record(target: Path) -> None:
     """Write RECORD verbatim: UTF-8, no newline translation, so the
     bytes on disk are exactly the record text and nothing else."""
@@ -24,6 +31,7 @@ def write_record(target: Path) -> None:
 
 
 def main() -> None:
+    check_record()
     write_record(choose_target())
 
 if __name__ == "__main__":
